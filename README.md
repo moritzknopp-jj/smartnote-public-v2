@@ -53,6 +53,13 @@ npm run dist
 ```
 Installer output is generated in `dist/`.
 
+### Platform-specific installers
+```bash
+npm run dist:win
+npm run dist:linux
+npm run dist:mac
+```
+
 ## Online Validation (GitHub Actions)
 This repository includes CI that runs on pushes and pull requests:
 - Install dependencies
@@ -60,6 +67,14 @@ This repository includes CI that runs on pushes and pull requests:
 - Upload build log artifact
 
 Workflow file: `.github/workflows/ci.yml`
+
+## Release Installers (EXE, AppImage, DMG)
+- Workflow file: `.github/workflows/release-installers.yml`
+- Trigger manually from GitHub Actions (`workflow_dispatch`) or push a tag like `v1.0.1`
+- On tag runs, the workflow publishes release assets:
+	- Windows `.exe`
+	- Linux `.AppImage`
+	- macOS `.dmg`
 
 ## Notes
 - The production Electron app starts the bundled Next standalone server.
