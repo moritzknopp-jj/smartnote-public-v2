@@ -4,10 +4,10 @@
   "private": true,
   "main": "electron.js",
   "scripts": {
-    "dev": "cross-env BROWSER=none concurrently -k \"next dev --port 3000\" \"wait-on http://localhost:3000 && electron .\"",
+    "dev": "cross-env BROWSER=none concurrently -k \"next dev --port 3000\" \"wait-on http://localhost:3000 && .\\node_modules\\.bin\\electron.cmd .\"",
     "build": "next build && node scripts/prepare-standalone.js",
-    "start": "next start",
-    "electron": "electron .",
+    "start": "cross-env BROWSER=none PORT=3010 SMARTNOTE_URL=http://127.0.0.1:3010 concurrently \"node .next/standalone/server.js\" \"wait-on tcp:127.0.0.1:3010 && .\\node_modules\\.bin\\electron.cmd .\"",
+    "electron": ".\\node_modules\\.bin\\electron.cmd .",
     "dist": "npm run build && electron-builder --win --x64"
   },
   "dependencies": {

@@ -41,6 +41,12 @@ This starts Next.js and Electron together.
 npm run build
 ```
 
+### Run desktop app (production startup path)
+```bash
+npm start
+```
+This starts the standalone Next.js server on port `3010` and launches Electron.
+
 ### Windows installer
 ```bash
 npm run dist
@@ -62,6 +68,7 @@ Workflow file: `.github/workflows/ci.yml`
 ## Project Scripts
 - `npm run dev` - Start Next + Electron in development
 - `npm run build` - Build Next and prepare standalone assets
+- `npm start` - Start standalone server on `3010` and launch Electron
 - `npm run electron` - Launch Electron app
 - `npm run dist` - Build and package Windows installer
 
@@ -71,3 +78,9 @@ If the packaged app opens without styling, run:
 npm run build
 ```
 and ensure standalone assets were copied during build.
+
+If the desktop window does not appear:
+```bash
+npm start
+```
+Then inspect `smartnote-startup.log` for startup lifecycle events and load errors.
