@@ -1,5 +1,8 @@
 name: Release Installers
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
@@ -13,15 +16,15 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            build_cmd: npx electron-builder --win nsis --x64
+            build_cmd: npx electron-builder --win nsis --x64 --publish never
             artifact_glob: dist/*.exe
             artifact_name: windows-exe
           - os: ubuntu-latest
-            build_cmd: npx electron-builder --linux AppImage --x64
+            build_cmd: npx electron-builder --linux AppImage --x64 --publish never
             artifact_glob: dist/*.AppImage
             artifact_name: linux-appimage
           - os: macos-latest
-            build_cmd: npx electron-builder --mac dmg --x64
+            build_cmd: npx electron-builder --mac dmg --x64 --publish never
             artifact_glob: dist/*.dmg
             artifact_name: macos-dmg
     runs-on: ${{ matrix.os }}
