@@ -24,6 +24,7 @@
     ]
   },
   "linux": {
+    "icon": "public/icon.png",
     "category": "Education",
     "target": [
       {
